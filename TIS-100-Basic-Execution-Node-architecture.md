@@ -21,9 +21,9 @@ Nothing really interesting in this page. Just the instructions, registers and po
 5. NEG
 6. SWP
 7. SAV
-8. JMP imm
-9. JEZ imm
-10. JNZ imm
-11. JGZ imm
-12. JLZ imm
+8. JMP label
+9. JEZ label
+10. JNZ label
+11. JGZ label
+12. JLZ label
 13. JRO r/p/imm
