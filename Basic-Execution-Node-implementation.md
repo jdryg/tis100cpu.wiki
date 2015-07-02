@@ -33,3 +33,12 @@ As mentioned above, the `Instruction Decoder` gets as input the current instruct
 8. `regWrite`: flag used as input to the `Register File`/`Port Controller` to enable writebacks from the `ALU` to the specified destination register/port.
 9. `containsIMM`: flag indicating whether the 2nd source operand should be read from `srcB` (0) or `imm` (1)
 
+#### Register File
+
+![Register File](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/RegisterFile.svg)
+
+[VHDL](https://github.com/jdryg/tis100cpu/blob/master/register_file.vhd)
+[Testbench](https://github.com/jdryg/tis100cpu/blob/master/register_file_tb.vhd)
+
+The `Register File` is a simple clocked process, holding 4 registers (`NIL`, `ACC`, `BAK` and `TMP`). Reads are performed asynchronously (whenever `rA` or `rB` change, `dA` and `dB` change), but the write is performed on the rising edge of the clock.
+
