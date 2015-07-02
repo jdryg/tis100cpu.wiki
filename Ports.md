@@ -51,3 +51,5 @@ Below is a simplified ASCII drawing showing the connections between a central no
               |   |
               *---*
 ```
+
+[VHDL](https://github.com/jdryg/tis100cpu/blob/master/node_port.vhd) [Testbench](https://github.com/jdryg/tis100cpu/blob/master/node_port_tb.vhd)
