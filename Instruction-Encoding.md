@@ -16,7 +16,7 @@ Let's break down the opcode
 
 Bit 0: ContainsIMM
 - If '1' then the lower half of the instruction holds a 16-bit immediate operand.
-- Otherwise the 2nd source register (if applicable to the instruction) is a register (ww)
+- Otherwise the 2nd source operand (if applicable to the instruction) is a register (ww)
 
 Bits 1-2: Instruction type
 - 00 = generic/arithmetic instruction (add, sub, neg, etc.)
@@ -40,6 +40,6 @@ Bits 3-5: Operation (depends on the instruction type)
  * JEZ: 011
  * JNZ: 100
  
-> NOTE: `JRO` and `JMP` share the same operation (`000`). `JRO imm` and `JMP imm` is the same instruction (unconditionally jump that many instructions as specified by the immediate operand). `JRO reg` is also an unconditional jump (operation = `000`), but the number of instructions to jump is held into a register (`ContainsIMM` = 0).
+> NOTE: `JRO` and `JMP` share the same operation (`000`). `JRO imm` and `JMP imm` is the same instruction (unconditionally jump that many instructions as specified by the immediate operand). `JRO reg` is also an unconditional jump (operation = `000`), but the number of instructions to jump is held in a register (`ContainsIMM` = 0).
 
 Constructing an instruction should be straightforward with the above details. One note about `NEG`. `NEG` will be implemented as ADD rD, NOT rA, 1. This means that `NEG` is actually a `ADD` with the first source operand `NOT`ed and the second source operand hardcoded to always be 1 (in other words, `ContainsIMM` is always equal to 1 for `NEG`). Since there aren't others instructions to be implemented, you can think of the 2nd operation bit (for arithmetic instructions) as `NOT 1st operand`. 
