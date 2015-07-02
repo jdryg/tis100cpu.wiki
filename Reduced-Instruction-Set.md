@@ -25,7 +25,7 @@ register `TMP`.
 
 The mapping is the following:
 
-TIS-100 Instruction | Î¼ops
+TIS-100 Instruction | μops
 --------------------|-----
 NOP | ADD NIL, NIL, NIL
 MOV imm, rD | ADD rD, NIL, imm
