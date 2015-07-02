@@ -2,7 +2,7 @@
 
 Table of Contents
 
-0. [Intro](/Intro)
+0. [Intro](https://github.com/jdryg/tis100cpu/wiki/Intro)
 1. [TIS-100 Basic Execution Node architecture](#)
 2. [Reduced Instruction Set](#)
 3. [Instruction Encoding](#)
