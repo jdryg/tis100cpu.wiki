@@ -11,3 +11,25 @@ At each clock cycle:
 5. The `ALU` calculates the new value and feeds it to the `Register File` and the `Port Controller` (TODO: this bit isn't visible in the graph). Deciding which one is the true receiver of the result (reg or port) is performed through a bunch of multiplexer, as with the `ALU operand logic`.
 6. The `Next PC logic` module is responsible for deciding the next program counter. Depending on the current instruction, it might be the next instruction (normal flow), it might be any other instruction in the current program (jump), it might be the first program instruction (end of program has been reached), or it might be the same as before (`NewPC = PC`) in case the CPU should stall waiting for a port to be ready.
 
+#### Instruction Decoder
+
+![Instruction Decoder](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/InstructionDecoder.svg)
+
+[VHDL](#) [Testbench](#)
+
+```
+TODO: Links to source
+```
+
+As mentioned above, the `Instruction Decoder` gets as input the current instruction from the `Instruction Memory` and outputs several signals. 
+
+1. `dst`: 3-bit port or register index, used as the destination of the current instruction
+2. `srcA`: 3-bit port or register index, used as the 1st operand
+3. `srcB`: 2-bit register index, used as the 2nd operand
+4. `imm`: The lower 16 bits of the instruction
+5. `aluOp`: 2-bit signal used to select the correct operation in the `ALU`
+6. `srcA_isPort`: flag indicating if `srcA` is a port (1) or a register (0)
+7. `dst_isPort`: flag indicating if `dst` is a port (1) or a register (0)
+8. `regWrite`: flag used as input to the `Register File`/`Port Controller` to enable writebacks from the `ALU` to the specified destination register/port.
+9. `containsIMM`: flag indicating whether the 2nd source operand should be read from `srcB` (0) or `imm` (1)
+
