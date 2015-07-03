@@ -1,6 +1,8 @@
 In TIS-100, nodes communicate through ports. Each node is connected to its immediate neighbors (`UP, DOWN, LEFT and RIGHT`). Once a node executes a `WRP` (write port) or `RDP` (read port) instruction, it stalls its execution until the neighbor node executes the opposite instruction. 
 
-A port is implemented as a simple FSM with 3 states, `EMPTY, WAITING_READ, WAITING_WRITE`.
+A port is implemented as a simple FSM with 3 states, `EMPTY, WAITING_READ, WAITING_WRITE`. 
+
+([VHDL](https://github.com/jdryg/tis100cpu/blob/master/node_port.vhd), [Testbench](https://github.com/jdryg/tis100cpu/blob/master/node_port_tb.vhd))
 
 Each port connects 2 nodes. One node can write to the port, the other can read from it. The actual implementation resembles a simple register (clocked process), with an extra output indicating whether the outgoing data is valid. This is needed in order for the nodes to tell when they should continue execution or stall at the port instruction (until the data is ready).
 
@@ -22,36 +24,8 @@ TODO: FSM drawing (either image or ASCII)
 
 In order to avoid signal conflicts when both nodes try to read from a port, or write to it, at the same time, each node connects to its neighbors using 2 ports in each direction. This simplifies the design of the port entity, but it might complicate things on the higher-level module (the actual CPU which will be responsible for coordinating signals). 
 
-Below is a simplified ASCII drawing showing the connections between a central node and its neighbors, through ports.
+Below is a simplified diagram showing the connections between a central node and its neighbors, through ports. Note that 2 ports are used in each direction (as described above). Each node uses one of the ports for writing (`xxW`) and the other for reading (`xxR`).
 
-```
-              *---*
-              |   |
-              | U |
-              |   |
-              *---*
-               ^ |
-               | ˇ
-               P P
-               ^ |
-               | ˇ
-*---*         *---*         *---*
-|   |<-- P <--|   |<-- P <--|   |
-| L |         | C |         | R |
-|   |--> P -->|   |--> P -->|   |
-*---*         *---*         *---*
-               ^ |
-               | ˇ
-               P P
-               ^ |
-               | ˇ
-              *---*
-              |   |
-              | D |
-              |   |
-              *---*
-```
-
-[VHDL](https://github.com/jdryg/tis100cpu/blob/master/node_port.vhd) [Testbench](https://github.com/jdryg/tis100cpu/blob/master/node_port_tb.vhd)
+![External Node Connections](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/ExternalNodeConnection.svg)
 
 Next: [Basic Execution Node implementation](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation)
