@@ -50,7 +50,7 @@ The image above shows the connections between the `Instruction Decoder` and the 
 
 The `writeEnable` bit of the `Register File` is enabled only if `regWrite` is 1 and the `dst_isPort` is 0. Otherwise, the multiplexer will output 0, meaning that the `ALU` result will not be written to the `Register File`. 
 
-#### Arithmetic Logic Unit
+#### Arithmetic Logic Unit wiring
 
 ![IDtoRFtoALU](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/IDtoRFtoALU.svg)
 
