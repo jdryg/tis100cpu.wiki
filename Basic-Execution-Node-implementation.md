@@ -15,10 +15,10 @@ At each clock cycle:
 
 ![Instruction Decoder](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/InstructionDecoder.svg)
 
-[VHDL](#) [Testbench](#)
+VHDL Testbench
 
 ```
-TODO: Links to source
+TODO: Links to sources
 ```
 
 As mentioned above, the `Instruction Decoder` gets as input the current instruction from the `Instruction Memory` and outputs several signals. 
