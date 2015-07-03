@@ -68,36 +68,24 @@ Note that the `ALU operand logic` from the flow graph at the start of this page 
 
 #### Port Controller
 
-> CAUTION: This part might (and probably will) change once I get the chance to try an implement this in VHDL. Something feels wrong in the description below, but I cannot figure it out at the moment. 
+The `Port Controller` isn't actually a single entity. In order to make things as clear as possible, I'll break the description into 2 parts. The `Port Reader` which is responsible for feeding the `ALU` in case the current instruction is a port instruction, and the `Port Writer` which will be responsible for feeding the `ALU` result back to a port.
 
-##### 1st approach
+##### Port reader
 
-![Port controller](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/PortController.svg)
+![Port reader](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/PortReader.svg)
 
-The image above shows the inputs and outputs of the `Port Controller`. Each BEN has one of these in it. Each `Port Controller` includes the 4 ports which are writable by the current BEN, and it's wired to the corresponding ports of the neighbor BENs. 
+Everything needed for reading a port is included in the schematic above. The decoder is responsible for forwarding the `readEnable` signal to the correct port. 
 
-Inputs:
-* `portID`: The port index the current instruction is referencing.
-* `dataOut`: The data that should be written to the specified port, if `writeEnable` is 1.
-* `writeEnable`, `readEnable`: Flags indicating whether the current instruction wants to write or read to/from the specified port.
-* `dataInXXX`, `dataInValidXXX`: These are the outputs of the corresponding ports from the specified neighbor.
-* `dataOutXXXConsumed`: Flag indicating whether the data has been consumed by the corresponding BEN.
+Each one of the 4 ports is connected to the `Port Multiplexer` which, based on the current port index, selects the correct couple of signals as its output. The `dataOut` output of the multiplexer is used in the place of the `Port Output` shown in the [Arithmetic Logic Unit wiring](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#arithmetic-logic-unit-wiring) section. The `isDataOutValid` bit will be used later in the [Next PC logic](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#next-pc-logic) section, to determine whether the `PC` should move on or the BEN has to block until the port is ready.
 
-Outputs: 
-* `dataOutConsumed`: Combined 1-bit flag indicating whether the data has been consumed by the specified port.
-* `dataIn`, `dataInValid`: The data and the valid flag from the specified port.
+Keep in mind that the ports shown in the schematic are the ports which will be used as write targets from the neighbors. Also, the isDataOutValid bit from each port should also be connected to the `Next PC logic` module of the neighbor BEN, in order to know whether the port output has actually be consumed or not.
 
-```
-TODO: dataOutXXConsumed and dataInValidXXX seem to be conflicting. Do I need a separate flag to see if the data has been consumed by the neighbor? 
-```
+The `Port Decoder` and the `Port Multiplexer` are parts of the BEN entity. The ports are part of the top module, responsible for connecting together the nodes.
 
-##### 2nd approach
+##### Port writer
 
-A different design can be implemented, by breaking the controller into 3 different parts. The first part will be responsible for selecting the correct port, and forwarding the enable bits and data to it. The second part will include the 8 ports surrounding the current node. The last part will take all the signals from the 8 ports, select the correct one based on the specified port index, and forward them to the BEN. 
+`TODO`
 
-Part 1 and 3 will probably be included inside the BEN. Part 2 (the 8 ports) will not be part of a BEN, but they will be part of the top module (the CPU). This way, the CPU will be responsible for making the connections between the nodes and the various ports, in order to create the grid.
-
-This approach seems more reasonable, but I haven't tried to implement either of them at the moment. Will come back later for corrections.
 
 #### Next PC logic
 
