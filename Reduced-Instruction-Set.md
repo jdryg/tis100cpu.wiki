@@ -56,4 +56,6 @@ JRO pA* | RDP TEMP, pA; JMP 000, TMP;
  - 011 = jump if equal to 0
  - 100 = jump if not equal to 0
 
+> TODO: Thinking about the [Port Controller](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#port-controller) and how BENs can communicate, I have a feeling that separate port instructions might not be needed afterall. Should come back and recheck once the actual communication logic is completed.
+
 Next: [Instruction Encoding](https://github.com/jdryg/tis100cpu/wiki/Instruction-Encoding)
