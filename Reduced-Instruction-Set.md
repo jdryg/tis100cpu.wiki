@@ -55,3 +55,5 @@ JRO pA* | RDP TEMP, pA; JMP 000, TMP;
  - 010 = jump if less than 0
  - 011 = jump if equal to 0
  - 100 = jump if not equal to 0
+
+Next: [Instruction Encoding](https://github.com/jdryg/tis100cpu/wiki/Instruction-Encoding)
