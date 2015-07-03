@@ -44,7 +44,7 @@ The `Register File` is a simple clocked process, holding 4 registers (`NIL`, `AC
 
 #### Instruction Decoder to Register File connection
 
-![IDtoRF](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/IDtoRF.svg#1)
+![IDtoRF](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/IDtoRF_2.svg)
 
 The image above shows the connections between the `Instruction Decoder` and the `Register File`. `dst`, `srcA` and `srcB` are wired to the corresponding ports of the `Register File` even though some of them might be invalid (e.g. if `srcA` is a port index, reading the corresponding register doesn't make much sense; this will be taken care by the `ALU operand logic` module).
 
