@@ -33,6 +33,10 @@ As mentioned above, the `Instruction Decoder` gets as input the current instruct
 8. `regWrite`: flag used as input to the `Register File`/`Port Controller` to enable writebacks from the `ALU` to the specified destination register/port.
 9. `containsIMM`: flag indicating whether the 2nd source operand should be read from `srcB` (0) or `imm` (1)
 
+```
+TODO: Truth table for various instructions
+```
+
 #### Register File
 
 ![Register File](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/RegisterFile.svg)
