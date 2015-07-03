@@ -56,7 +56,7 @@ The `writeEnable` bit of the `Register File` is enabled only if `regWrite` is 1 
 
 > Sorry about the wiring. I hope it makes sense.
 
-The `ALU` is simple. It gets 2 input operands and a 2-bit signal indicating the operation to be performed, and outputs the result of the operation. 
+The `ALU` is simple. It gets 2 input operands and a 2-bit signal indicating the operation to be performed, and outputs the result of the operation. ([VHDL](https://github.com/jdryg/tis100cpu/blob/master/alu.vhd), [Testbench](https://github.com/jdryg/tis100cpu/blob/master/alu_tb.vhd))
 
 The image above shows the wiring to the `ALU`. 
 * Operand A is selected based on the value of the `srcA_isPort` bit. If the bit is 0, operand A is the value read from the `Register File`. If the bit is 1, operand A is the value read from the corresponding port (schematic of the port controller will be shown later; once I figure out how to implement it). 
