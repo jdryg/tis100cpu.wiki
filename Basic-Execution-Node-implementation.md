@@ -42,3 +42,10 @@ As mentioned above, the `Instruction Decoder` gets as input the current instruct
 
 The `Register File` is a simple clocked process, holding 4 registers (`NIL`, `ACC`, `BAK` and `TMP`). Reads are performed asynchronously (whenever `rA` or `rB` change, `dA` and `dB` change), but the write is performed on the rising edge of the clock.
 
+#### Instruction Decoder to Register File connection
+
+![IDtoRF](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/IDtoRF.svg)
+
+The image above shows the connections between the `Instruction Decoder` and the `Register File`. `dst`, `srcA` and `srcB` are wired to the corresponding ports of the `Register File` even though some of them might be invalid (e.g. if `srcA` is a port index, reading the corresponding register doesn't make much sense; this will be taken care by the `ALU operand logic` module).
+
+The `writeEnable` bit of the `Register File` is enabled only if `regWrite` is 1 and the `dst_isPort` is 0. Otherwise, the multiplexer will output 0, meaning that the `ALU` result will not be written to the `Register File`. 
