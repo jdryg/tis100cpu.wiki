@@ -1,4 +1,4 @@
-Below is a flow graph of the BEM. 
+Below is a flow graph of the BEN. 
 
 ![BEM flow](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/BEM-HighLevel.svg)
 
