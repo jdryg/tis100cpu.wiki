@@ -68,7 +68,36 @@ Note that the `ALU operand logic` from the flow graph at the start of this page 
 
 #### Port Controller
 
-`TODO`
+> CAUTION: This part might (and probably will) change once I get the chance to try an implement this in VHDL. Something feels wrong in the description below, but I cannot figure it out at the moment. 
+
+##### 1st approach
+
+![Port controller](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/PortController.svg)
+
+The image above shows the inputs and outputs of the `Port Controller`. Each BEN has one of these in it. Each `Port Controller` includes the 4 ports which are writable by the current BEN, and it's wired to the corresponding ports of the neighbor BENs. 
+
+Inputs:
+* `portID`: The port index the current instruction is referencing.
+* `dataOut`: The data that should be written to the specified port, if `writeEnable` is 1.
+* `writeEnable`, `readEnable`: Flags indicating whether the current instruction wants to write or read to/from the specified port.
+* `dataInXXX`, `dataInValidXXX`: These are the outputs of the corresponding ports from the specified neighbor.
+* `dataOutXXXConsumed`: Flag indicating whether the data has been consumed by the corresponding BEN.
+
+Outputs: 
+* `dataOutConsumed`: Combined 1-bit flag indicating whether the data has been consumed by the specified port.
+* `dataIn`, `dataInValid`: The data and the valid flag from the specified port.
+
+```
+TODO: dataOutXXConsumed and dataInValidXXX seem to be conflicting. Do I need a separate flag to see if the data has been consumed by the neighbor? 
+```
+
+##### 2nd approach
+
+A different design can be implemented, by breaking the controller into 3 different parts. The first part will be responsible for selecting the correct port, and forwarding the enable bits and data to it. The second part will include the 8 ports surrounding the current node. The last part will take all the signals from the 8 ports, select the correct one based on the specified port index, and forward them to the BEN. 
+
+Part 1 and 3 will probably be included inside the BEN. Part 2 (the 8 ports) will not be part of a BEN, but they will be part of the top module (the CPU). This way, the CPU will be responsible for making the connections between the nodes and the various ports, in order to create the grid.
+
+This approach seems more reasonable, but I haven't tried to implement either of them at the moment. Will come back later for corrections.
 
 #### Next PC logic
 
