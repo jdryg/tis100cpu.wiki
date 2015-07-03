@@ -49,3 +49,17 @@ The `Register File` is a simple clocked process, holding 4 registers (`NIL`, `AC
 The image above shows the connections between the `Instruction Decoder` and the `Register File`. `dst`, `srcA` and `srcB` are wired to the corresponding ports of the `Register File` even though some of them might be invalid (e.g. if `srcA` is a port index, reading the corresponding register doesn't make much sense; this will be taken care by the `ALU operand logic` module).
 
 The `writeEnable` bit of the `Register File` is enabled only if `regWrite` is 1 and the `dst_isPort` is 0. Otherwise, the multiplexer will output 0, meaning that the `ALU` result will not be written to the `Register File`. 
+
+#### Arithmetic Logic Unit
+
+![IDtoRFtoALU](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/IDtoRFtoALU.svg)
+
+> Sorry about the wiring. I hope it makes sense.
+
+The `ALU` is simple. It gets 2 input operands and a 2-bit signal indicating the operation to be performed, and outputs the result of the operation. 
+
+The image above shows the wiring to the `ALU`. 
+* Operand A is selected based on the value of the `srcA_isPort` bit. If the bit is 0, operand A is the value read from the `Register File`. If the bit is 1, operand A is the value read from the corresponding port (schematic of the port controller will be shown later; once I figure out how to implement it). 
+* Operand B is selected based on the value of the `containsIMM` bit. If the bit is 0, operand B is the value read from the `Register File`. If the bit is 1, operand B is the immediate value extracted from the instruction.
+
+To keep the schematic clean, wiring back from the `ALU` to the `Register File` is not included. I'll come up to it again later. Also, the wiring from the `Instruction Decoder` to the `Register File`, which has been described in the previous section, has been removed. 
