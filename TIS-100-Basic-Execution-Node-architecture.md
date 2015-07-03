@@ -31,5 +31,6 @@ There are 13 instructions with various permutations, depending on the kind of op
 
 > `r` stands for register (`ACC` or `NIL`), `p` stands for port (any of the above), `imm` stands for immediate (a hardcoded constant) and `label` is a label inside the current node's program.
 
-
 > NOTE: TIS-100 programs execute in a loop. When the final instruction is executed, the node continues from the top (1st instruction).
+
+Next: [Reduced Instruction Set](https://github.com/jdryg/tis100cpu/wiki/Reduced-Instruction-Set)
