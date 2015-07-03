@@ -65,3 +65,11 @@ The image above shows the wiring to the `ALU`.
 To keep the schematic clean, wiring back from the `ALU` to the `Register File` is not included. I'll come up to it again later. Also, the wiring from the `Instruction Decoder` to the `Register File`, which has been described in the previous section, has been removed. 
 
 Note that the `ALU operand logic` from the flow graph at the start of this page is assumed to contain the 2 multiplexers used in this diagram. That's why I said it will not be implemented as a separate module.
+
+#### Port Controller
+
+`TODO`
+
+#### Next PC logic
+
+`TODO`
