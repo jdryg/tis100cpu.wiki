@@ -88,8 +88,19 @@ The `Port Decoder` and the `Port Multiplexer` are parts of the BEN entity. The p
 
 ##### Port writer
 
-`TODO`
+![Port writer](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/PortWriter.svg)
 
+> NOTE: T-junctions imply that the wires meeting at them are actually connected. On the other hand, wires crossing each other aren't connected. 
+
+The above schematic shows the inputs and outputs of the `Port Decoder` and `Port Multiplexer` for the writing part of the controller. 
+
+The `Port Decoder` takes as input the port index, the `writeEnable` flag and the data which it should forward to the correct port. The data signal is shared between the 4 ports, since there's no need to output it 4 times (the `writeEnable` bits take care of notifying the correct port). 
+
+The `Port Multiplexer` collects all the relevant outputs from the 4 ports, and selects the correct one based on the specified port index. For a write-to-port operation, the BEN is only interested in whether the value written has been consumed by the other side of the port. So, the only singal it's interested in is the `isDataOutValid` flag of each port. When this bit is set to 1, the BEN executing the write can continue its execution to the next instruction.
+
+Similar to the `Port Reader` part of the controller, the decoder and the muxer are parts of the BEN, and the 4 ports are part of the top level module. 
+
+I could have combined both decoders and muxers on the same diagram, but it might have made things complicated, because 8 ports are needed for the complete schematic. Remember, that due to potential signal conflicts, one node always writes to a port and the other always read from it.
 
 #### Next PC logic
 
