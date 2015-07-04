@@ -121,4 +121,20 @@ The correct enable bit is set based on various signals from the `Instruction Dec
 
 #### Next PC logic
 
-`TODO`
+Up until now I've tried to explain the circuit responsible for executing a single instruction. The last step is to update the program counter (`PC`) every time the current instruction is executed (e.g. the `ALU` result has been written to the `Register File`, a port has been read successfully, etc.).
+
+There are 3 cases for calculating the next `PC`. 
+
+1. Normal flow: Increment `PC` by 1 to point to the next instruction.
+2. Jump: Increment the `PC` by the amount specified by the jump operand (either the value of a register in the case of JRO, or a constant value).
+3. Block execution: In case the current instruction involves a port, the BEN should wait until the port is ready in order to move on to the next instruction.
+
+There's also a special case. When the node executes the last instruction, it should continue from the top. At the moment, I think I'll handle this case with an extra, hidden, unconditional jump at the end of the program. So this will be the responsibility of the assembler. As I've mentioned before, this isn't a cycle accurate implementation of the TIS-100 CPU, so this won't do any harm. 
+
+```
+TODO: Handle this case, if I manage to make the rest of the circuit cycle accurate.
+```
+
+Below is the schematic of the `Next PC logic` part.
+
+
