@@ -35,6 +35,7 @@ As mentioned above, the `Instruction Decoder` gets as input the current instruct
 
 ```
 TODO: Truth table for various instructions
+TODO: There's no output indicating a Jxx instruction!
 ```
 
 #### Register File
