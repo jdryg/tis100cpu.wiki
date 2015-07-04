@@ -1,3 +1,13 @@
+All the schematics have been drawn using [SchemeIt](http://www.digikey.com/schemeit/). 
+
+Note that wires meeting at a T-junction are connected to each other. Wires crossing one another are (usually) not connected. I tried to keep the schematics as clean as possible.
+
+```
+TODO: Cleanup diagrams.
+```
+
+#### High level view
+
 Below is a flow graph of the BEN. 
 
 ![BEM flow](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/BEM-HighLevel.svg)
@@ -55,11 +65,9 @@ The image above shows the connections between the `Instruction Decoder` and the 
 
 The `writeEnable` bit of the `Register File` is enabled only if `regWrite` is 1 and the `dst_isPort` is 0. Otherwise, the multiplexer will output 0, meaning that the `ALU` result will not be written to the `Register File`. 
 
-#### Arithmetic Logic Unit wiring
+#### Arithmetic Logic Unit input wiring
 
 ![IDtoRFtoALU](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/IDtoRFtoALU.svg)
-
-> Sorry about the wiring. I hope it makes sense.
 
 The `ALU` is simple. It gets 2 input operands and a 2-bit signal indicating the operation to be performed, and outputs the result of the operation. ([VHDL](https://github.com/jdryg/tis100cpu/blob/master/alu.vhd), [Testbench](https://github.com/jdryg/tis100cpu/blob/master/alu_tb.vhd))
 
@@ -91,8 +99,6 @@ The `Port Decoder` and the `Port Multiplexer` are parts of the BEN entity. The p
 
 ![Port writer](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/PortWriter.svg)
 
-> NOTE: T-junctions imply that the wires meeting at them are actually connected. On the other hand, wires crossing each other aren't connected. 
-
 The above schematic shows the inputs and outputs of the `Port Decoder` and `Port Multiplexer` for the writing part of the controller. 
 
 The `Port Decoder` takes as input the port index, the `writeEnable` flag and the data which it should forward to the correct port. The data signal is shared between the 4 ports, since there's no need to output it 4 times (the `writeEnable` bits take care of notifying the correct port). 
@@ -102,6 +108,16 @@ The `Port Multiplexer` collects all the relevant outputs from the 4 ports, and s
 Similar to the `Port Reader` part of the controller, the decoder and the muxer are parts of the BEN, and the 4 ports are part of the top level module. 
 
 I could have combined both decoders and muxers on the same diagram, but it might have made things complicated, because 8 ports are needed for the complete schematic. Remember, that due to potential signal conflicts, one node always writes to a port and the other always read from it.
+
+#### Arithmetic Logic Unit output wiring
+
+![ALU output](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/ALUWriteback_2.svg)
+
+The schematic above shows the wiring for the `ALU` output `Y`. It's connected to both the `dD` input of the `Register File` and the `dataIn` input of the `Port Writer`. 
+
+The correct enable bit is set based on various signals from the `Instruction Decoder`.
+* If `dst_isPort` is 0, then the `writeEnable` input of the `Register File` is set to the value of the `writeEnable` output of the `Instruction Decoder`, and the `writeEnable` input of the `Port Writer` is set to 0 (`X AND 0 = 0`).
+* If `dst_isPort` is 1, then the `writeEnable` input of the `Register File` is set to 0, independent of the value of the `writeEnable` output from the `Instruction Decoder`. On the other hand, the `writeEnable` input of the `Port Writer` is set to the value of the `writeEnable` output of the `Instruction Decoder` (`X AND 1 = X`).
 
 #### Next PC logic
 
