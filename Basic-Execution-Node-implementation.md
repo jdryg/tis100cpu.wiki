@@ -23,7 +23,7 @@ At each clock cycle:
 
 #### Instruction Decoder
 
-![Instruction Decoder](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/InstructionDecoder_2.svg)
+![Instruction Decoder](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/InstructionDecoder_3.svg)
 
 VHDL Testbench
 
