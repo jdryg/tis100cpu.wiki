@@ -139,5 +139,34 @@ Below is the schematic of the `Next PC logic` part.
 
 ![Next PC logic](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/NextPCLogic.svg)
 
+There are 5 inputs (except `PC`) to the `Next PC logic` module. 
+
+1. `isReadPortReady`: Indicates whether the node has to block execution until an `RDP` instruction is executed. If the current instruction does not involve a port, this input will be 1 (`NOT srcA_isPort`). If the current instruction is a port instruction, then the `isDataOutValid` output of the `Port Reader` will determine if the instruction has been executed.
+2. `isWritePortReady`: Similarly to the `isReadPortReady`, this input indicates whether the node should block execution until a write instruction is complete. If the current instruction does not involve a port, this input will be 1 (`NOT dst_isPort`). If the current instruction is a port instruction, then the `isDataOutValid` output of the `Port Writer` will determine if the node should continue execution or not.
+3. `jmpDelta`: In case the current instruction is a jump, this input determines how many instruction the node should jump (signed). Similarly to the second `ALU` source operand, the value is determined based on the `containsIMM` output of the `Instruction Decoder`. It can be either the value of the second source register (in case of a `JRO reg`), or the value of the constant stored in the lower half of the instruction.
+4. `isJump`: This input is connected direction to the `isJmp` output of the `Instruction Decoder`.
+5. `takeJump`: In case `isJump` is 1, this input indicates whether the node should jump to the specified target, or it should continue to the next instruction (invalid jump condition).
+
+The `Condition Decoder` part of the schematic simply determines if the the jump should be taken or not. The logic is simple enough, but I didn't included it in the schematic in order to simplify things a bit.
+
+`Condition Decoder` takes 3 inputs. 
+
+1. `jmpCondition`: The output of the `Instruction Decoder`
+2. 'isZero`: The `ALU` output indicating whether the result is 0 or not.
+3. `isLessThan`: The `ALU` output. Note that the `ALUop` during a Jxx instruction is `SLT`, which compares the 1st source operand to 0.
+
+``` 
+TODO: Fix the ALU and the Instruction Decoder to include the required signals.
+```
+
+With the above inputs, `Next PC logic` can now calculate the new `PC`. 
+
+* If any of the `isReadPortReady` or `isWritePortReady` is 0, then `NewPC = PC`.
+* Otherwise, if `isJump` is 0 or `takeJump` is 0, `NewPC = PC + 1`
+* Otherwise, `NewPC = PC + jmpDelta`
+
+```
+TODO: VHDL and testbench 
+```
 
 
