@@ -121,15 +121,15 @@ The correct enable bit is set based on various signals from the `Instruction Dec
 
 #### Next PC logic
 
-Up until now I've tried to explain the circuit responsible for executing a single instruction. The last step is to update the program counter (`PC`) every time the current instruction is executed (e.g. the `ALU` result has been written to the `Register File`, a port has been read successfully, etc.).
+Up until now I've tried to explain the part of the circuit responsible for executing a single instruction. The last step is to update the program counter (`PC`) every time the current instruction is executed (e.g. the `ALU` result has been written to the `Register File`, a port has been read successfully, etc.).
 
 There are 3 cases for calculating the next `PC`. 
 
 1. Normal flow: Increment `PC` by 1 to point to the next instruction.
-2. Jump: Increment the `PC` by the amount specified by the jump operand (either the value of a register in the case of JRO, or a constant value).
+2. Jump: Increment `PC` by the amount specified by the jump operand (either the value of a register in the case of JRO, or a constant value).
 3. Block execution: In case the current instruction involves a port, the BEN should wait until the port is ready in order to move on to the next instruction.
 
-There's also a special case. When the node executes the last instruction, it should continue from the top. At the moment, I think I'll handle this case with an extra, hidden, unconditional jump at the end of the program. So this will be the responsibility of the assembler. As I've mentioned before, this isn't a cycle accurate implementation of the TIS-100 CPU, so this won't do any harm. 
+There's also a special case. When the node executes the last instruction, it should continue from the top. At the moment, I think the easiest way is to let the assembler handle this case, by adding an extra, hidden, unconditional jump at the end of the program. As I've mentioned before, this isn't a cycle accurate implementation of the TIS-100 CPU, so this won't do any harm. 
 
 ```
 TODO: Handle this case, if I manage to make the rest of the circuit cycle accurate.
@@ -139,15 +139,15 @@ Below is the schematic of the `Next PC logic` part.
 
 ![Next PC logic](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/NextPCLogic.svg)
 
-There are 5 inputs (except `PC`) to the `Next PC logic` module. 
+There are 5 inputs (except from the `PC` register) to the `Next PC logic` module. 
 
 1. `isReadPortReady`: Indicates whether the node has to block execution until an `RDP` instruction is executed. If the current instruction does not involve a port, this input will be 1 (`NOT srcA_isPort`). If the current instruction is a port instruction, then the `isDataOutValid` output of the `Port Reader` will determine if the instruction has been executed.
 2. `isWritePortReady`: Similarly to the `isReadPortReady`, this input indicates whether the node should block execution until a write instruction is complete. If the current instruction does not involve a port, this input will be 1 (`NOT dst_isPort`). If the current instruction is a port instruction, then the `isDataOutValid` output of the `Port Writer` will determine if the node should continue execution or not.
-3. `jmpDelta`: In case the current instruction is a jump, this input determines how many instruction the node should jump (signed). Similarly to the second `ALU` source operand, the value is determined based on the `containsIMM` output of the `Instruction Decoder`. It can be either the value of the second source register (in case of a `JRO reg`), or the value of the constant stored in the lower half of the instruction.
-4. `isJump`: This input is connected direction to the `isJmp` output of the `Instruction Decoder`.
+3. `jmpDelta`: In case the current instruction is a jump, this input determines how many instructions the node should jump (signed). Similarly to the second `ALU` source operand, the value is determined based on the `containsIMM` output of the `Instruction Decoder`. It can be either the value of the second source register (in case of a `JRO reg`), or the value of the constant stored in the lower half of the instruction.
+4. `isJump`: This input is connected directly to the `isJmp` output of the `Instruction Decoder`.
 5. `takeJump`: In case `isJump` is 1, this input indicates whether the node should jump to the specified target, or it should continue to the next instruction (invalid jump condition).
 
-The `Condition Decoder` part of the schematic simply determines if the the jump should be taken or not. The logic is simple enough, but I didn't included it in the schematic in order to simplify things a bit.
+The `Condition Decoder` part of the schematic simply determines if the the jump should be taken or not. The logic is simple enough, but I didn't included it in the schematic, in order to simplify things a bit.
 
 `Condition Decoder` takes 3 inputs. 
 
