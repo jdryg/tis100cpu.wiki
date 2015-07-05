@@ -137,4 +137,7 @@ TODO: Handle this case, if I manage to make the rest of the circuit cycle accura
 
 Below is the schematic of the `Next PC logic` part.
 
+![Next PC logic](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/NextPCLogic.svg)
+
+
 
