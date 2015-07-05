@@ -56,11 +56,11 @@ The `Register File` is a simple clocked process, holding 4 registers (`NIL`, `AC
 
 #### Instruction Decoder to Register File connection
 
-![IDtoRF](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/IDtoRF_2.svg)
+![IDtoRF](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/IDtoRF_3.svg)
 
 The image above shows the connections between the `Instruction Decoder` and the `Register File`. `dst`, `srcA` and `srcB` are wired to the corresponding ports of the `Register File` even though some of them might be invalid (e.g. if `srcA` is a port index, reading the corresponding register doesn't make much sense; this will be taken care by the `ALU operand logic` module).
 
-The `writeEnable` bit of the `Register File` is enabled only if `regWrite` is 1 and the `dst_isPort` is 0. Otherwise, the multiplexer will output 0, meaning that the `ALU` result will not be written to the `Register File`. 
+The `writeEnable` bit of the `Register File` is enabled only if `enableWrite` is 1 and the `dst_isPort` is 0. Otherwise, the multiplexer will output 0, meaning that the `ALU` result will not be written to the `Register File`. 
 
 #### Arithmetic Logic Unit input wiring
 
