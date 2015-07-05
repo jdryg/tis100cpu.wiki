@@ -23,7 +23,7 @@ At each clock cycle:
 
 #### Instruction Decoder
 
-![Instruction Decoder](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/InstructionDecoder.svg)
+![Instruction Decoder](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/InstructionDecoder_2.svg)
 
 VHDL Testbench
 
@@ -37,16 +37,13 @@ As mentioned above, the `Instruction Decoder` gets as input the current instruct
 2. `srcA`: 3-bit port or register index, used as the 1st operand
 3. `srcB`: 2-bit register index, used as the 2nd operand
 4. `imm`: The lower 16 bits of the instruction
-5. `aluOp`: 2-bit signal used to select the correct operation in the `ALU`
+5. `aluOp`: 2-bit signal used to select the correct operation in the `ALU`. If the current instruction is a jump instruction, the `ALU` operation is set to `SLT` (Set Less Than). See the [Next PC logic](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#next-pc-logic) section for details.
 6. `srcA_isPort`: flag indicating if `srcA` is a port (1) or a register (0)
 7. `dst_isPort`: flag indicating if `dst` is a port (1) or a register (0)
-8. `regWrite`: flag used as input to the `Register File`/`Port Controller` to enable writebacks from the `ALU` to the specified destination register/port.
+8. `enableWrite`: flag used as input to the `Register File`/`Port Controller` to enable writebacks from the `ALU` to the specified destination register/port.
 9. `containsIMM`: flag indicating whether the 2nd source operand should be read from `srcB` (0) or `imm` (1)
-
-```
-TODO: Truth table for various instructions
-TODO: There's no output indicating a Jxx instruction!
-```
+10. `isJmp`: if the current instruction is a jump instruction, this bit will 1, otherwise it will be 0.
+11. `jmpCondition`: If the current instruction is a jump instruction, this 3-bit output holds the jump condition. Otherwise, it will be `111` (special value used by the `Condition Decoder` in the [Next PC logic](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#next-pc-logic) module to indicate that the jump should never be taken). For more info on the various value of `jmpCondition` check the [Instruction Encoding](https://github.com/jdryg/tis100cpu/wiki/Instruction-Encoding) page.
 
 #### Register File
 
@@ -169,4 +166,8 @@ With the above inputs, `Next PC logic` can now calculate the new `PC`.
 TODO: VHDL and testbench 
 ```
 
+#### Truth table
 
+```
+TODO: Truth table for various instructions
+```
