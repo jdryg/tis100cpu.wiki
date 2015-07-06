@@ -157,9 +157,7 @@ With the above inputs, `Next PC logic` can now calculate the new `PC`.
 * Otherwise, if `isJump` is 0 or `takeJump` is 0, `NewPC = PC + 1`
 * Otherwise, `NewPC = PC + jmpDelta`
 
-```
-TODO: VHDL and testbench 
-```
+[VHDL](https://github.com/jdryg/tis100cpu/blob/master/next_pc.vhd)
 
 #### Truth table
 
