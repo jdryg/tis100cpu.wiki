@@ -28,4 +28,4 @@ Below is a simplified diagram showing the connections between a central node and
 
 ![External Node Connections](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/ExternalNodeConnection.svg)
 
-Next: [Basic Execution Node internal](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals)
+Next: [Basic Execution Node internals](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals)
