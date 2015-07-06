@@ -7,7 +7,7 @@ Table of Contents
 3. [Reduced Instruction Set](https://github.com/jdryg/tis100cpu/wiki/Reduced-Instruction-Set)
 4. [Instruction Encoding](https://github.com/jdryg/tis100cpu/wiki/Instruction-Encoding)
 5. [Ports](https://github.com/jdryg/tis100cpu/wiki/Ports)
-6. [Basic Execution Node internals](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals) (WIP)
+6. [Basic Execution Node internals](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals)
   0. [High level view](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#high-level-view)
   1. [Instruction Decoder](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#instruction-decoder)
   2. [Register File](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#register-file)
