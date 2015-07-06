@@ -65,7 +65,7 @@ The `writeEnable` bit of the `Register File` is enabled only if `enableWrite` is
 The `ALU` is simple. It gets 2 input operands and a 2-bit signal indicating the operation to be performed. Outputs include the result of the operation, `Y`, and a 1-bit signal indicating whether the result is 0 or not (`isZero`). ([VHDL](https://github.com/jdryg/tis100cpu/blob/master/alu.vhd), [Testbench](https://github.com/jdryg/tis100cpu/blob/master/alu_tb.vhd))
 
 The image above shows the wiring to the `ALU`. 
-* Operand A is selected based on the value of the `srcA_isPort` bit. If the bit is 0, operand A is the value read from the `Register File`. If the bit is 1, operand A is the value read from the corresponding port (schematic of the port controller will be shown later; once I figure out how to implement it). 
+* Operand A is selected based on the value of the `srcA_isPort` bit. If the bit is 0, operand A is the value read from the `Register File`. If the bit is 1, operand A is the value read from the corresponding port (see [Port Controller](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#port-controller) for details). 
 * Operand B is selected based on the value of the `containsIMM` bit. If the bit is 0, operand B is the value read from the `Register File`. If the bit is 1, operand B is the immediate value extracted from the instruction.
 
 To keep the schematic clean, wiring back from the `ALU` to the `Register File` is not included. I'll come up to it again later. Also, the wiring from the `Instruction Decoder` to the `Register File`, which has been described in the previous section, has been removed. 
