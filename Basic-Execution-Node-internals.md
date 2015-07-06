@@ -12,7 +12,7 @@ At each clock cycle:
 
 1. The current program counter (`PC`) is passed to the `Instruction Memory`. 
 2. The output of the `Instruction Memory` is the current instruction, which is passed to the `Instruction Decoder`. 
-3. The decoder breaks up the instruction and outputs all available information, such as the destination and source ports/registers, flags indicating which of the destination and the first source operand are registers or ports, etc. More details about the various outputs on the [Instruction Decoder](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#instruction-decoder) below.
+3. The decoder breaks up the instruction and outputs all available information, such as the destination and source ports/registers, flags indicating which of the destination and the first source operand are registers or ports, etc. More details about the various outputs on the [Instruction Decoder](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#instruction-decoder) below.
 4. The decoder's output is forwarded to the `Register File`, the `Port Controller` and the `ALU operand logic`. All those modules are responsible to feed the `ALU` with the correct data. `ALU operand logic` is just a bunch of multiplexers, and it will not be implemented as a separate entity. I grouped all that logic into one box in order to simplify the graph.
 5. The `ALU` calculates the new value and feeds it to the `Register File` and the `Port Controller`. Deciding which one is the true receiver of the result (reg or port) is performed through a bunch of multiplexer, as with the `ALU operand logic`.
 6. The `Next PC logic` module is responsible for deciding the next program counter. Depending on the current instruction, it might be the next instruction (normal flow), it might be any other instruction in the current program (jump), it might be the first program instruction (end of program has been reached), or it might be the same as before (`NewPC = PC`) in case the CPU should stall waiting for a port to be ready.
@@ -29,15 +29,15 @@ As mentioned above, the `Instruction Decoder` gets as input the current instruct
 2. `srcA`: 3-bit port or register index, used as the 1st operand
 3. `srcB`: 2-bit register index, used as the 2nd operand
 4. `imm`: The lower 16 bits of the instruction
-5. `aluOp`: 2-bit signal used to select the correct operation in the `ALU`. If the current instruction is a jump instruction, the `ALU` operation is set to `SLT` (Set Less Than). See the [Next PC logic](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#next-pc-logic) section for details.
+5. `aluOp`: 2-bit signal used to select the correct operation in the `ALU`. If the current instruction is a jump instruction, the `ALU` operation is set to `SLT` (Set Less Than). See the [Next PC logic](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#next-pc-logic) section for details.
 6. `srcA_isPort`: flag indicating if `srcA` is a port (1) or a register (0)
 7. `dst_isPort`: flag indicating if `dst` is a port (1) or a register (0)
 8. `enableWrite`: flag used as input to the `Register File`/`Port Controller` to enable writebacks from the `ALU` to the specified destination register/port.
 9. `containsIMM`: flag indicating whether the 2nd source operand should be read from `srcB` (0) or `imm` (1)
 10. `isJmp`: if the current instruction is a jump instruction, this bit will 1, otherwise it will be 0.
-11. `jmpCondition`: If the current instruction is a jump instruction, this 3-bit output holds the jump condition. Otherwise, it will be `111` (special value used by the `Condition Decoder` in the [Next PC logic](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#next-pc-logic) module to indicate that the jump should never be taken). For more info on the various value of `jmpCondition` check the [Instruction Encoding](https://github.com/jdryg/tis100cpu/wiki/Instruction-Encoding) page.
+11. `jmpCondition`: If the current instruction is a jump instruction, this 3-bit output holds the jump condition. Otherwise, it will be `111` (special value used by the `Condition Decoder` in the [Next PC logic](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#next-pc-logic) module to indicate that the jump should never be taken). For more info on the various value of `jmpCondition` check the [Instruction Encoding](https://github.com/jdryg/tis100cpu/wiki/Instruction-Encoding) page.
 
-All those outputs are used to configure the rest of the circuit as will be described below. A truth table for various instructions can be found at the [end of the page](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#truth-table)
+All those outputs are used to configure the rest of the circuit as will be described below. A truth table for various instructions can be found at the [end of the page](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#truth-table)
 
 #### Register File
 
@@ -63,10 +63,10 @@ The `writeEnable` bit of the `Register File` is enabled only if `enableWrite` is
 The `ALU` is simple. It gets 2 input operands and a 2-bit signal indicating the operation to be performed. Outputs include the result of the operation, `Y`, and a 1-bit signal indicating whether the result is 0 or not (`isZero`). ([VHDL](https://github.com/jdryg/tis100cpu/blob/master/alu.vhd), [Testbench](https://github.com/jdryg/tis100cpu/blob/master/alu_tb.vhd))
 
 The image above shows the wiring to the `ALU`. 
-* Operand A is selected based on the value of the `srcA_isPort` bit. If the bit is 0, operand A is the value read from the `Register File`. If the bit is 1, operand A is the value read from the corresponding port (see [Port Controller](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#port-controller) for details). 
+* Operand A is selected based on the value of the `srcA_isPort` bit. If the bit is 0, operand A is the value read from the `Register File`. If the bit is 1, operand A is the value read from the corresponding port (see [Port Controller](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#port-controller) for details). 
 * Operand B is selected based on the value of the `containsIMM` bit. If the bit is 0, operand B is the value read from the `Register File`. If the bit is 1, operand B is the immediate value extracted from the instruction.
 
-To keep the schematic clean, wiring back from the `ALU` to the `Register File` is not included. I'll describe this part in the [ALU output wiring](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#arithmetic-logic-unit-output-wiring) section. Also, the wiring from the `Instruction Decoder` to the `Register File`, which has been described in the previous section, has been removed. 
+To keep the schematic clean, wiring back from the `ALU` to the `Register File` is not included. I'll describe this part in the [ALU output wiring](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#arithmetic-logic-unit-output-wiring) section. Also, the wiring from the `Instruction Decoder` to the `Register File`, which has been described in the previous section, has been removed. 
 
 Note that the `ALU operand logic` from the flow graph at the start of this page is assumed to contain the 2 multiplexers used in this diagram. That's why I said it will not be implemented as a separate module.
 
@@ -80,7 +80,7 @@ The `Port Controller` isn't actually a single entity. In order to make things as
 
 Everything needed for reading a port is included in the schematic above. The decoder is responsible for forwarding the `readEnable` signal to the correct port. 
 
-Each one of the 4 ports is connected to the `Port Multiplexer` which, based on the current port index, selects the correct couple of signals as its output. The `dataOut` output of the multiplexer is used in the place of the `Port Output` shown in the [Arithmetic Logic Unit wiring](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#arithmetic-logic-unit-wiring) section. The `isDataOutValid` bit will be used later in the [Next PC logic](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#next-pc-logic) section, to determine if the `PC` should move on or the BEN has to block until the port is ready.
+Each one of the 4 ports is connected to the `Port Multiplexer` which, based on the current port index, selects the correct couple of signals as its output. The `dataOut` output of the multiplexer is used in the place of the `Port Output` shown in the [Arithmetic Logic Unit wiring](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#arithmetic-logic-unit-wiring) section. The `isDataOutValid` bit will be used later in the [Next PC logic](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#next-pc-logic) section, to determine if the `PC` should move on or the BEN has to block until the port is ready.
 
 Keep in mind that the ports shown in the schematic are the ports which will be used as write targets by the neighbors. Also, the `isDataOutValid` bit from each port should also be connected to the `Next PC logic` module of the neighbor BEN, in order to know whether the port output has actually be consumed or not.
 
