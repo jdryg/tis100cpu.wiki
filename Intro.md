@@ -7,4 +7,6 @@ I don't have any formal knowledge regarding HW design and HDLs (my degree isn't 
 
 Having said all the above, what follows (if it ever works) is probably the worst possible way to implement something like that. If you happen to read this, I'll be glad to hear your comments.
 
+> Github doesn't have a comment system on Wiki pages. If you have a comment/suggestion/question about the contents of this repo, you can open an issue or contact me on twitter (@jdryg).
+
 Next: [TIS-100 Basic Execution Node architecture](https://github.com/jdryg/tis100cpu/wiki/TIS-100-Basic-Execution-Node-architecture)
