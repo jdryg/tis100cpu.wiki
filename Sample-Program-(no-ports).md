@@ -1,7 +1,7 @@
 #### Assembly
 
 ```
-# Calculate sum = 5 * 3
+# Calculate res = 5 * 3
 1.  MOV 5, ACC   # iteration_counter = 5;
 2.  SAV          # BAK = iteration_counter;
 3.  MOV 0, ACC   # sum = 0;
@@ -16,6 +16,23 @@
 
 #### Machine language
 
+The above TIS-100 program translates to the following machine instructions
+
 ```
-TODO: 
+1.  ADD ACC, ACC, 5   ; 0x80900005
+2.  ADD BAK, ACC, NIL ; 0x01100000
+3.  ADD ACC, ACC, 0   ; 0x80900000
+4.  ADD ACC, ACC, 3   ; 0x80900003
+5.  ADD TMP, ACC, NIL ; 0x01900000
+    ADD ACC, BAK, NIL ; 0x00A00000
+    ADD BAK, TMP, NIL ; 0x01300000
+6.  SUB ACC, ACC, 1   ; 0x84900001
+7.  JMP EQUAL, 5      ; 0xCC100005
+8.  ADD TMP, ACC, NIL ; 0x01900000
+    ADD ACC, BAK, NIL ; 0x00A00000
+    ADD BAK, TMP, NIL ; 0x01300000
+9.  JMP ALWAYS, -9    ; 0xC010FFF7
+10. ADD TMP, ACC, NIL ; 0x01900000
+    ADD ACC, BAK, NIL ; 0x00A00000
+    ADD BAK, TMP, NIL ; 0x01300000
 ```
