@@ -148,10 +148,6 @@ The `Condition Decoder` part of the schematic simply determines if the the jump 
 2. 'isZero`: The `ALU` output indicating whether the result is 0 or not.
 3. `isLessThan`: The `ALU` output. Note that the `ALUop` during a Jxx instruction is `SLT`, which compares the 1st source operand to 0.
 
-``` 
-TODO: Fix the ALU and the Instruction Decoder to include the required signals.
-```
-
 With the above inputs, `Next PC logic` can now calculate the new `PC`. 
 
 * If any of the `isReadPortReady` or `isWritePortReady` is 0, then `NewPC = PC`.
