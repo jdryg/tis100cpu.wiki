@@ -60,9 +60,9 @@ The `writeEnable` bit of the `Register File` is enabled only if `enableWrite` is
 
 #### Arithmetic Logic Unit input wiring
 
-![IDtoRFtoALU](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/IDtoRFtoALU.svg)
+![IDtoRFtoALU](https://cdn.rawgit.com/jdryg/tis100cpu/master/images/IDtoRFtoALU_2.svg)
 
-The `ALU` is simple. It gets 2 input operands and a 2-bit signal indicating the operation to be performed, and outputs the result of the operation. ([VHDL](https://github.com/jdryg/tis100cpu/blob/master/alu.vhd), [Testbench](https://github.com/jdryg/tis100cpu/blob/master/alu_tb.vhd))
+The `ALU` is simple. It gets 2 input operands and a 2-bit signal indicating the operation to be performed. Outputs include the result of the operation, `Y`, and a 1-bit signal indicating whether the result is 0 or not (`isZero`). ([VHDL](https://github.com/jdryg/tis100cpu/blob/master/alu.vhd), [Testbench](https://github.com/jdryg/tis100cpu/blob/master/alu_tb.vhd))
 
 The image above shows the wiring to the `ALU`. 
 * Operand A is selected based on the value of the `srcA_isPort` bit. If the bit is 0, operand A is the value read from the `Register File`. If the bit is 1, operand A is the value read from the corresponding port (schematic of the port controller will be shown later; once I figure out how to implement it). 
