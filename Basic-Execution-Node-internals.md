@@ -161,9 +161,7 @@ With the above inputs, `Next PC logic` can now calculate the new `PC`.
 
 #### Truth table
 
-```
-TODO: Truth table for various instructions
-```
+Below is the a table with all the `Instruction Decoder` outputs for all valid instructions. Also in [XLS format](https://github.com/jdryg/tis100cpu/blob/master/InstructionDecoderTruthTable.xls) if the table isn't easily readable.
 
 Instr|dst|srcA|srcB|imm|aluOp|srcA_isP|dst_isP|enWrite|containsIMM|isJmp|jmpCond
 -----|---|----|----|---|-----|--------|-------|-------|-----------|-----|-------
@@ -177,13 +175,3 @@ WRP pD, rA|pD|rA|NIL|0|00|0|1|1|0|0|111
 WRP pD, imm|pD|NIL|NIL|imm|00|0|1|1|1|0|111
 JMP cond, imm|NIL|ACC|NIL|imm|11|0|0|0|1|1|cond
 JMP cond, rA|NIL|ACC|rA|0|11|0|0|0|0|1|cond
-
-
-
-
-
-
-
-
-
-
