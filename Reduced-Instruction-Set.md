@@ -2,11 +2,6 @@ Below is my attempt to map [TIS-100 instructions](https://github.com/jdryg/tis10
 
 Unfortunately, I cannot figure out a way to implement instructions involving ports, as well as the `SWP` instruction, without breaking them into multiple operations. One possible solution would be to use extra HW, but I'm not really sure if that'll help. So, the CPU won't match TIS-100's cycle count. 
 
-```
-TODO: Cycle accurate implementation.
-TODO: Check if `SWP` can be implemented in the ALU using internal signals.
-```
-
 The 3 operand format for arithmetic instructions was chosen because (I think) it keeps the instruction set simpler. Coincidentally it matches the MIPS instruction format, which is described in the book I mentioned in the intro. I don't really have any concrete argument in favor or against it.
 
 All the above instructions can be implemented using the following (not-so-)micro ops, and the introduction of an additional (hidden)
@@ -55,7 +50,5 @@ JRO pA* | RDP TEMP, pA; JMP 000, TMP;
  - 010 = jump if less than 0
  - 011 = jump if equal to 0
  - 100 = jump if not equal to 0
-
-> TODO: Thinking about the [Port Controller](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-implementation#port-controller) and how BENs can communicate, I have a feeling that separate port instructions might not be needed afterall. Should come back and recheck once the actual communication logic is completed.
 
 Next: [Instruction Encoding](https://github.com/jdryg/tis100cpu/wiki/Instruction-Encoding)
