@@ -164,3 +164,26 @@ With the above inputs, `Next PC logic` can now calculate the new `PC`.
 ```
 TODO: Truth table for various instructions
 ```
+
+Instr|dst|srcA|srcB|imm|aluOp|srcA_isP|dst_isP|enWrite|containsIMM|isJmp|jmpCond
+-----|---|----|----|---|-----|--------|-------|-------|-----------|-----|-------
+ADD rD, rA, rB|rD|rA|rB|0|00|0|0|1|0|0|111
+ADD rD, rA, imm|rD|rA|NIL|imm|00|0|0|1|1|0|111
+SUB rD, rA, rB|rD|rA|rB|0|01|0|0|1|0|0|111
+SUB rD, rA, imm|rD|rA|NIL|imm|01|0|0|1|1|0|111
+NEG rD, rA|rD|rA|NIL|1|10|0|0|1|1|0|111
+RDP rD, pA|rD|pA|NIL|0|00|1|0|1|0|0|111
+WRP pD, rA|pD|rA|NIL|0|00|0|1|1|0|0|111
+WRP pD, imm|pD|NIL|NIL|imm|00|0|1|1|1|0|111
+JMP cond, imm|NIL|ACC|NIL|imm|11|0|0|0|1|1|cond
+JMP cond, rA|NIL|ACC|rA|0|11|0|0|0|0|1|cond
+
+
+
+
+
+
+
+
+
+
