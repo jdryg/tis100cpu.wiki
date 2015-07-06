@@ -10,7 +10,7 @@ do {
 } while(--iteration_counter != 0)
 ```
 
-#### Assembly
+#### TIS-100 Assembly
 
 ```
 # Calculate res = 5 * 3
