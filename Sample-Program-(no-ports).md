@@ -31,7 +31,7 @@ do {
 The above TIS-100 program translates to the following machine instructions
 
 ```
-1.  ADD ACC, ACC, 5   ; 0x80900005
+1.  ADD ACC, NIL, 5   ; 0x80800005
 2.  ADD BAK, ACC, NIL ; 0x01100000
 3.  ADD ACC, ACC, 0   ; 0x80900000
 4.  ADD ACC, ACC, 3   ; 0x80900003
