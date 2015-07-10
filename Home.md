@@ -17,4 +17,5 @@ Table of Contents
   6. [Arithmetic Logic Unit output wiring](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#arithmetic-logic-unit-output-wiring)
   7. [Next PC logic](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#next-pc-logic)
   8. [Truth table](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#truth-table)
-
+7. [Enhancements](https://github.com/jdryg/tis100cpu/wiki/Enhancements)
+  1. [Single cycle SWP](https://github.com/jdryg/tis100cpu/wiki/Enhancements#single-cycle-swp)
