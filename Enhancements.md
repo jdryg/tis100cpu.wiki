@@ -18,7 +18,7 @@ In other words, the instruction:
 4. The destination register is `NIL`
 5. Both source registers point to `NIL`
 
-Regarding point 4. Operation `100` is currently an invalid value for an arithmetic instruction and doesn't map to an `ALU` operation. Fortunately, the current `Instruction Decoder` [implementation](https://github.com/jdryg/tis100cpu/blob/master/instruction_decoder.vhd) takes care of all unknown operations by selecting `ADD` as the `aluOp` output signal. As a result, the existing outputs of the `Instruction Decoder` will match those of a `NOP` instruction (`ADD NIL, NIL, NIL`).
+Regarding point 3. Operation `100` is currently an invalid value for an arithmetic instruction and doesn't map to an `ALU` operation. Fortunately, the current `Instruction Decoder` [implementation](https://github.com/jdryg/tis100cpu/blob/master/instruction_decoder.vhd) takes care of all unknown operations by selecting `ADD` as the `aluOp` output signal. As a result, the existing outputs of the `Instruction Decoder` will match those of a `NOP` instruction (`ADD NIL, NIL, NIL`).
 
 The only required change in the `Instruction Decoder` is an additional output signal indicating that the swap should be performed in the `Register File`.
 
