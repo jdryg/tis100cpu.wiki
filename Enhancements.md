@@ -25,3 +25,20 @@ The only required change in the `Instruction Decoder` is an additional output si
 Inside the `Register File`, a new input should be added, as well as a LUT for indexing the register array. The LUT is a 4-element array, with initial values (0, 1, 2, 3). In other words, initially, `ACC` maps to the register #1 and `BAK` maps to register #2 (the order is `NIL, ACC, BAK, TMP`). 
 
 On the rising edge of the clock, if the swap input is set to 1, LUT(1) and LUT(2) swap places. On the next clock cycle, reading `ACC` will produce `BAK`'s value, and vice versa.
+
+[Related changes](https://github.com/jdryg/tis100cpu/commit/351189af2329917b0544ecbe56165c8ac2171c3e?diff=split)
+
+#### Zero-cycle jump to top
+
+The [first release](https://github.com/jdryg/tis100cpu/releases/tag/v0.1) of the code requires an extra hidden unconditional jump at the end of the program, in order to continue execution from the top. [@holmak](https://github.com/holmak) proposed in [issue #1](https://github.com/jdryg/tis100cpu/issues/1#issuecomment-120248034) to use an extra bit in the instruction code to indicate that this is the last program instruction, and set the `PC` register accordingly.
+
+The current [Instruction Encoding](https://github.com/jdryg/tis100cpu/wiki/Instruction-Encoding) has 2 spare bits (bits 16 and 17). I choose to use bit 16 for this flag.
+
+Two changes are needed. 
+
+1. The `Instruction Decoder` should output the new bit. 
+2. The `PC` register's reset signal should be made synchronous. 
+
+This way, the new decoder output can be hardwired to the `PC`'s reset input, and when the last instruction is executed, the `PC` will be reset to 0. 
+
+[Related changes](https://github.com/jdryg/tis100cpu/commit/69a4edb23fa5b51f6e13ba73fd7e0af46904a0c2)
