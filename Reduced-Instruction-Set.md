@@ -34,14 +34,14 @@ ADD pA | RDP TMP, pA; ADD ACC, ACC, TMP
 SUB imm | SUB ACC, ACC, imm
 SUB rA | SUB ACC, ACC, rA
 SUB pA | RDP TMP, pA; SUB ACC, ACC, TMP
-SWP | ADD TMP, NIL, ACC; ADD ACC, NIL, BAK; ADD BAK, NIL, TMP
+SWP [*](#swp-notes) | ADD TMP, NIL, ACC; ADD ACC, NIL, BAK; ADD BAK, NIL, TMP
 SAV | ADD BAK, NIL, ACC
 NEG | NEG ACC, ACC
 Jxx label* | JMP xx, imm 
 JRO rA* | JMP 000, rA
 JRO pA* | RDP TEMP, pA; JMP 000, TMP;
 
-##### Jxx NOTES: 
+##### Jxx notes: 
 * `imm` is the number of instructions we should jump, either forward (positive) or backwards (negative)
 * The register is implied and it's always `ACC`.
 * xx is the condition (values have been selected arbitrarly, the decoder and the ALU will be responsible for selecting the correct flag):
@@ -50,5 +50,9 @@ JRO pA* | RDP TEMP, pA; JMP 000, TMP;
  - 010 = jump if less than 0
  - 011 = jump if equal to 0
  - 100 = jump if not equal to 0
+
+##### SWP notes:
+
+See [Enhancements > Single cycle SWP](https://github.com/jdryg/tis100cpu/wiki/Enhancements#single-cycle-swp) for details on a dedicated `SWP` instruction. The code after [release v1.0](https://github.com/jdryg/tis100cpu/releases/tag/v0.1) includes this enhancement.
 
 Next: [Instruction Encoding](https://github.com/jdryg/tis100cpu/wiki/Instruction-Encoding)
