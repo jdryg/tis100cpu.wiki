@@ -26,7 +26,7 @@ do {
 10. END: SWP     # ACC = res (= 5 * 3)
 ```
 
-#### Machine language
+#### Machine language (w/o dedicated SWP instruction)
 
 The above TIS-100 program translates to the following machine instructions
 
@@ -58,3 +58,18 @@ ADD ACC, BAK, 0;   0x80A00000
 ```
 
 > It's up to the assembler to decide which encoding to use in the end.
+
+#### Machine language (with dedicated SWP instruction)
+
+```
+1.  ADD ACC, NIL, 5   ; 0x80800005
+2.  ADD BAK, ACC, NIL ; 0x01100000
+3.  ADD ACC, NIL, 0   ; 0x80800000
+4.  ADD ACC, ACC, 3   ; 0x80900003
+5.  SWP               ; 0x10000000
+6.  SUB ACC, ACC, 1   ; 0x84900001
+7.  JMP EQUAL, 3      ; 0xCC100003
+8.  SWP               ; 0x10000000
+9.  JMP ALWAYS, -5    ; 0xC010FFFB
+10. SWP               ; 0x10000000
+```
