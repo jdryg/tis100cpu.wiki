@@ -24,4 +24,4 @@ The only required change in the `Instruction Decoder` is an additional output si
 
 Inside the `Register File`, a new input should be added, as well as a LUT for indexing the register array. The LUT is a 4-element array, with initial values (0, 1, 2, 3). In other words, initially, `ACC` maps to the register #1 and `BAK` maps to register #2 (the order is `NIL, ACC, BAK, TMP`). 
 
-On the rising edge of the clock, if the swap input is set to 1, LUT(1) and LUT(2) swap places. On the next clock cycle, reading `ACC` will produce `BAK`'s value, and vise versa.
+On the rising edge of the clock, if the swap input is set to 1, LUT(1) and LUT(2) swap places. On the next clock cycle, reading `ACC` will produce `BAK`'s value, and vice versa.
