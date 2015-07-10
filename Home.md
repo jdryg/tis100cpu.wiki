@@ -19,3 +19,4 @@ Table of Contents
   8. [Truth table](https://github.com/jdryg/tis100cpu/wiki/Basic-Execution-Node-internals#truth-table)
 7. [Enhancements](https://github.com/jdryg/tis100cpu/wiki/Enhancements)
   1. [Single cycle SWP](https://github.com/jdryg/tis100cpu/wiki/Enhancements#single-cycle-swp)
+  2. [Zero-cycle jump to top](https://github.com/jdryg/tis100cpu/wiki/Enhancements#zero-cycle-jump-to-top)
