@@ -27,7 +27,7 @@ The following program reads 4 inputs (a, b, c, d) from the `UP` port and writes 
 
 ```
 1. ADD ACC, UP, NIL  ; 0x20800000
-2. ACC ACC, UP, ACC  ; 0x20840000
+2. ADD ACC, UP, ACC  ; 0x20840000
 3. ISUB ACC, UP, ACC ; 0x2C840000
 4. ADD LEFT, ACC, NIL; 0x25100000
 5. ADD DOWN, UP, NIL ; 0x28810000
