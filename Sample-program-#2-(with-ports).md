@@ -1,6 +1,6 @@
 Simple program which reads a value from the `UP` port, doubles it and writes the result to the `DOWN` port. High level version is written as a function to imply that the arguments come from a different node and the result is written to a different node.
 
-### High level version
+#### High level version
 ```
 int mult2(int a) {
   return a * 2;
